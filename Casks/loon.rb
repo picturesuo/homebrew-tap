@@ -1,11 +1,13 @@
 cask "loon" do
-  version "0.1.0,475"
-  sha256 "89bb102f54d5f36403ab0ef53f62f285ea5025aa25b317a32b8117695270a39b"
+  version "0.1.1,566"
+  sha256 "1eea1c08094048faafa15729575857fcc8bd4aa5c800815ff8345c417b17eb51"
 
   url "https://github.com/picturesuo/loon/releases/download/v#{version.csv.first}/Loon-#{version.csv.first}-#{version.csv.second}.dmg"
   name "Loon"
   desc "Browser with spaces, a sidebar and Arc import"
   homepage "https://github.com/picturesuo/loon"
+
+  auto_updates true
 
   livecheck do
     skip "Updated by Loon's release script"
@@ -13,6 +15,12 @@ cask "loon" do
 
   depends_on arch: :arm64
   depends_on macos: :sequoia
+
+  preflight_steps do
+    if ::MacOS.full_version < "15.4"
+      run "/bin/sh", args: ["-c", "echo Loon requires macOS 15.4 or later. >&2; exit 1"]
+    end
+  end
 
   app "Loon.app"
 
@@ -30,4 +38,6 @@ cask "loon" do
     "~/Library/Saved Application State/io.github.picturesuo.loon.savedState",
     "~/Library/WebKit/io.github.picturesuo.loon",
   ]
+
+  caveats "Loon requires macOS 15.4 or later."
 end
