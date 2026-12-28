@@ -1,6 +1,6 @@
 cask "loon" do
-  version "0.1.1,566"
-  sha256 "1eea1c08094048faafa15729575857fcc8bd4aa5c800815ff8345c417b17eb51"
+  version "0.1.2,620"
+  sha256 "0d127022bd26d1a1051e46b2612a9ae601c1745239c2767802a0b3f1a8a7beda"
 
   url "https://github.com/picturesuo/loon/releases/download/v#{version.csv.first}/Loon-#{version.csv.first}-#{version.csv.second}.dmg"
   name "Loon"
